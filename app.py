@@ -89,6 +89,25 @@ class FitnessApp:
 
     def do_full_registration(self):
         try:
+            # Убираем пробелы и проверяем, что это числа
+            login = self.reg_login.get().strip()
+            password = self.reg_pass.get()
+            weight_str = self.reg_weight.get().strip()
+            height_str = self.reg_height.get().strip()
+            age_str = self.reg_age.get().strip()
+
+            if not weight_str or not height_str or not age_str:
+                messagebox.showwarning("Ошибка", "Заполните все поля!")
+                return
+
+            try:
+                weight = float(weight_str)
+                height = float(height_str)
+                age = int(age_str)
+            except ValueError:
+                messagebox.showerror("Ошибка", "Вес и рост должны быть числами (например, 64.5). Возраст — целым числом.")
+                return
+
             target_cal = None
             cal_input = self.reg_target_cal.get().strip()
             if cal_input:
@@ -99,16 +118,14 @@ class FitnessApp:
                     return
 
             logic.register_full_user(
-                login=self.reg_login.get(), password=self.reg_pass.get(),
-                weight=float(self.reg_weight.get()), height=float(self.reg_height.get()),
-                age=int(self.reg_age.get()), gender=self.gender_var.get(),
+                login=login, password=password,
+                weight=weight, height=height,
+                age=age, gender=self.gender_var.get(),
                 activity=self.activity_combo.get(), target_calories=target_cal
             )
-            self.current_user_id = logic.login_user(self.reg_login.get(), self.reg_pass.get())
+            self.current_user_id = logic.login_user(login, password)
             messagebox.showinfo("Успех", "Профиль создан!")
             self.show_main_screen()
-        except ValueError:
-            messagebox.showerror("Ошибка", "Проверьте, что вес, рост и возраст — это числа.")
         except Exception as e:
             messagebox.showerror("Ошибка регистрации", str(e))
 
