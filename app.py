@@ -456,6 +456,12 @@ class FitnessApp:
             logic.add_exercise(self.ex_name.get())
             self.ex_name.delete(0, tk.END)
             self.refresh_all_combos()
+            
+            # Обновляем список упражнений в Аналитике
+            if hasattr(self, 'analytics_combo'):
+                exercises = logic.get_all_exercises()
+                self.analytics_combo['values'] = [e["name"] for e in exercises]
+            
             messagebox.showinfo("Успех", "Упражнение добавлено!")
         except Exception as e:
             messagebox.showerror("Ошибка", str(e))
