@@ -136,6 +136,7 @@ class FitnessApp:
         top.pack(fill="x")
         tk.Label(top, text="Мой день", font=("Helvetica", 20, "bold"), bg=BG_COLOR, fg=TEXT_COLOR).pack(side="left", padx=15)
         tk.Button(top, text="Выйти", command=self.show_welcome_screen, bg=BG_COLOR, fg=ERROR_COLOR, font=("Helvetica", 12), bd=0).pack(side="right", padx=15)
+        tk.Button(top, text="Помощь", command=self.show_help, bg=BG_COLOR, fg=ACCENT_COLOR, font=("Helvetica", 12), bd=0).pack(side="right", padx=5)
 
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill="both", expand=True)
@@ -158,6 +159,52 @@ class FitnessApp:
         self.build_analytics_tab()
         self.build_profile_tab()
 
+    def show_help(self):
+        help_win = tk.Toplevel(self.root)
+        help_win.title("Справочник пользователя")
+        help_win.geometry("500x600")
+        help_win.configure(bg=BG_COLOR)
+
+        # Заголовок
+        tk.Label(help_win, text="Как пользоваться приложением", font=("Helvetica", 16, "bold"), bg=BG_COLOR, fg=TEXT_COLOR).pack(pady=10)
+
+        # Текст справки
+        text = tk.Text(help_win, wrap="word", bg="white", fg=TEXT_COLOR, font=("Helvetica", 11), padx=10, pady=10)
+        text.pack(fill="both", expand=True, padx=10, pady=10)
+
+        help_text = """1. РЕГИСТРАЦИЯ И ВХОД
+        - Нажмите «Начать (Регистрация)».
+        - Введите логин, пароль (мин. 6 символов).
+        - Укажите вес, рост, возраст, пол и активность.
+        - Нажмите «Завершить и войти».
+
+        2. ВКЛАДКА «ПИТАНИЕ»
+        - Начните вводить название продукта в поле поиска.
+        - Выберите продукт из выпадающего списка.
+        - Укажите вес порции в граммах.
+        - Нажмите «Добавить в дневник».
+        - Если продукта нет — добавьте свой (поля «Название», «Ккал», «Б», «Ж», «У»).
+
+        3. ВКЛАДКА «ТРЕНИРОВКИ»
+        - Чтобы создать упражнение: введите название и нажмите «Добавить в справочник».
+        - Чтобы создать шаблон: введите название тренировки и нажмите «Создать шаблон».
+        - Чтобы добавить упражнение в шаблон: выберите шаблон и упражнение, укажите подходы, повторы, вес и нажмите «Добавить в выбранный шаблон».
+        - Чтобы назначить тренировку на день: выберите шаблон, день недели и нажмите «Назначить».
+        - Чтобы начать тренировку: выберите шаблон и нажмите зелёную кнопку «▶ Начать тренировку по шаблону».
+
+        4. ВКЛАДКА «АНАЛИТИКА»
+        - Выберите упражнение в выпадающем списке — появится график прогресса.
+        - Ниже отображаются личные рекорды и статистика.
+
+        5. ВКЛАДКА «ПРОФИЛЬ»
+        - Можно изменить вес, рост, возраст.
+        - Нажмите «Сохранить профиль».
+        - Кнопка «Удалить аккаунт» стирает все данные пользователя.
+        """
+        text.insert("1.0", help_text)
+        text.config(state="disabled")
+
+        tk.Button(help_win, text="Закрыть", command=help_win.destroy, bg=ACCENT_COLOR, fg="white", bd=0, font=("Helvetica", 12)).pack(pady=10, ipady=5)
     # --- ГЛАВНАЯ ---
     def build_home_tab(self):
         for widget in self.tab_home.winfo_children():
