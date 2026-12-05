@@ -349,23 +349,36 @@ class FitnessApp:
     def add_meal(self):
         food_name = self.food_combo.get().strip()
         weight_str = self.weight_entry.get().strip()
+        
         if not food_name or not weight_str:
             messagebox.showwarning("Внимание", "Введите продукт и вес.")
             return
+            
         try:
             weight = float(weight_str)
+            
+            # ПРОВЕРКА: вес должен быть больше нуля
+            if weight <= 0:
+                messagebox.showwarning("Внимание", "Вес должен быть положительным числом!")
+                return
+                
             conn = db.get_connection()
             row = conn.execute("SELECT id, name FROM foods WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))", (food_name,)).fetchone()
             conn.close()
+            
             if not row:
                 messagebox.showerror("Ошибка", f"Продукт '{food_name}' не найден.")
                 return
+                
             logic.add_meal(self.current_user_id, row["id"], weight, "прием")
             self.update_nutrition_summary()
             messagebox.showinfo("Успех", f"'{row['name']}' ({weight} г) добавлено!")
             self.food_combo.set("")
             self.weight_entry.delete(0, tk.END)
             self.build_home_tab() 
+            
+        except ValueError:
+            messagebox.showerror("Ошибка", "Вес должен быть числом (например, 150).")
         except Exception as e:
             messagebox.showerror("Ошибка", str(e))
 
